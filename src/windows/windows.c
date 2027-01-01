@@ -239,7 +239,7 @@ static void applyOutput(void){
  int mode=recognize(text,hints[idx]);
  selectMode(mode);
  WCHAR kind[64];
- MultiByteToWideChar(CP_UTF8,0,typeText[mode],-1,kind,64);
+ MultiByteToWideChar(CP_UTF8,0,veloraDeviceTypeNames[mode],-1,kind,64);
  SetWindowText(detected,kind);
 }
 #include "profiles.h"

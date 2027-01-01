@@ -81,7 +81,7 @@ static BOOL streams(AudioDeviceID d,AudioObjectPropertyScope scope){
  int mode=recognize(sink.selectedItem.title.UTF8String,0);
  [modeMenu selectItemAtIndex:mode-1];
  [self adjust:nil];
- detected.stringValue=[NSString stringWithUTF8String:typeText[mode]];
+ detected.stringValue=[NSString stringWithUTF8String:veloraDeviceTypeNames[mode]];
 }
 -(void)scan:(id)sender{
  [source removeAllItems];[sink removeAllItems];

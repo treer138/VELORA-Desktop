@@ -1,7 +1,7 @@
 #ifndef VE_DETECT
 #define VE_DETECT
 enum { SPEAKER=1, LAPTOP, EARBUD, HEADPHONE };
-static const char *const typeText[]={"","스피커","내장 스피커","이어폰","헤드폰"};
+static const char *const veloraDeviceTypeNames[]={"","스피커","내장 스피커","이어폰","헤드폰"};
 static int recognize(const char *label,int hint){
  char text[2048];size_t n=0;
  for(;*label&&n+1<sizeof text;label++){
