@@ -12,8 +12,7 @@
 > Install [VB-CABLE](https://vb-audio.com/Cable/) separately for Windows. For one browser tab, use [VELORA Web](https://github.com/treer138/VELORA-Web) on its own.
 
 <p align="center">
-  <img src="assets/demo.gif" width="540" alt="Windows controls with an animated ring driven by simulated levels"><br>
-  <sub>Simulated audio levels · <a href="assets/preview.png">Still image</a></sub>
+  <img src="assets/preview.png" width="540" alt="Windows app with USB speakers, original audio toggle and 100% strength">
 </p>
 
 Play a familiar track. Switch between **원음** (original) and **벨로라** (processed) to hear what changes in the stereo image, bass and vocals. Blood 3.0 processes stereo audio locally at 48 kHz. The interface is in Korean.
@@ -26,6 +25,11 @@ If your device is missing, use **Windows 소리 설정** to open Sound settings.
 2. Extract the Windows ZIP from GitHub Releases, or build below. Run **Velora.exe**. It tries to switch the default output to CABLE Input and play through your original device. Use **Velora.exe --paused** for manual startup.
 3. Under **상세 설정** (details), check the physical output and device type. Balanced starts at 100% and adds bass and clarity to the device tuning. Try 0–200% strength or select Vocal, Bass, Cinema, Gaming or Studio.
 4. Closing the window keeps audio running. Use **정지** (stop) or the tray menu **완전 종료** (exit) to restore output. Login startup is opt-in. Disable it before moving or removing the executable.
+
+<p align="center">
+  <img src="assets/demo.gif" width="540" alt="Animated VELORA ring"><br>
+  <sub>The ring follows the audio level. This example uses simulated levels.</sub>
+</p>
 
 If sound stops, select the physical device in Windows Sound settings and restart playback. Default switching depends on an undocumented Windows interface. The recovery process cannot guarantee restoration after every failure. Apps locked to another device can bypass VELORA. Avoid running multiple audio processors on the same route.
 

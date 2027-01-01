@@ -12,8 +12,7 @@
 > **처음 설치한다면** Windows 공개판에는 [VB-CABLE](https://vb-audio.com/Cable/)이 필요합니다. 드라이버는 별도로 설치하세요. 브라우저 탭 한 곳만 보정하려면 [VELORA Web](https://github.com/treer138/VELORA-Web)을 이용할 수 있습니다. 두 앱을 동시에 켜면 같은 소리가 두 번 보정될 수 있습니다.
 
 <p align="center">
-  <img src="assets/demo.gif" width="540" alt="예시 신호에 맞춰 링이 움직이는 Windows 보정 화면"><br>
-  <sub>예시 신호로 재현한 화면 · <a href="assets/preview.png">정지 화면 보기</a></sub>
+  <img src="assets/preview.png" width="540" alt="USB 스피커의 원음 전환과 100% 보정 강도 조절 화면">
 </p>
 
 ## 처음 소리 듣기
@@ -21,6 +20,11 @@
 1. **평소 쓰는 스피커나 헤드폰을 Windows 기본 출력으로 선택합니다.** VB-CABLE을 설치하고 가상 장치와 실제 출력 장치를 스테레오 48 kHz로 맞춥니다. 음량을 낮춰 시작하세요.
 2. **Windows x64 ZIP을 쓰기 가능한 폴더에 모두 풉니다.** `Velora.exe`를 실행하면 벨로라가 기본 출력을 `CABLE Input`으로 바꾸고 원래 선택한 장치로 소리를 보냅니다. 자동 연결이 안 되면 **상세 설정 → 듣는 장치**를 확인한 뒤 **시작**을 누르세요.
 3. **익숙한 곡에서 원음과 벨로라를 번갈아 누릅니다.** 처음에는 Balanced 100%로 듣고, 보컬 뒤의 악기 위치와 저음의 울림을 비교해 보세요. 강도는 0~200%까지 조절할 수 있습니다. 0%에서는 원음으로 전환됩니다.
+
+<p align="center">
+  <img src="assets/demo.gif" width="540" alt="벨로라 링 애니메이션"><br>
+  <sub>재생 음량에 따라 움직이는 링을 예시 신호로 보여 줍니다.</sub>
+</p>
 
 **창을 닫아도 트레이에서 보정이 계속됩니다.** 원래 출력으로 돌아가려면 **정지** 또는 트레이의 **완전 종료**를 누르세요. **Windows 로그인 시 자동 시작**은 상세 설정에서 선택합니다. 자동 연결 없이 열려면 PowerShell에서 `.\Velora.exe --paused`를 실행하세요.
 
