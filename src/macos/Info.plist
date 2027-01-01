@@ -2,9 +2,10 @@
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>local.velora.public</string>
 <key>CFBundleExecutable</key><string>VELORA</string>
+<key>CFBundleDisplayName</key><string>VELORA Beta 3</string>
 <key>CFBundleName</key><string>VELORA</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleVersion</key><string>3</string>
 <key>CFBundleShortVersionString</key><string>1.0.0</string>
 <key>LSMinimumSystemVersion</key><string>15.0</string>
 <key>NSMicrophoneUsageDescription</key><string>BlackHole 2ch 가상 오디오 입력을 처리하려면 오디오 입력 권한이 필요합니다.</string>

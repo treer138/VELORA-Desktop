@@ -3,6 +3,8 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import <AVFoundation/AVFoundation.h>
 #include "../engine/engine.h"
+#include "../engine/verify.h"
+#include "../engine/probe.h"
 static Engine dsp;
 static AudioQueueRef aqIn,aqOut;
 static _Atomic int active,fault;
@@ -182,7 +184,7 @@ static BOOL streams(AudioDeviceID d,AudioObjectPropertyScope scope){
 -(void)applicationDidFinishLaunching:(NSNotification*)n{
  init(&dsp);
  window=[[NSWindow alloc]initWithContentRect:NSMakeRect(0,0,600,636) styleMask:NSWindowStyleMaskTitled|NSWindowStyleMaskClosable|NSWindowStyleMaskMiniaturizable backing:NSBackingStoreBuffered defer:NO];
- window.releasedWhenClosed=NO;window.title=@"VELORA  /  Blood 4.0 Beta 2";
+ window.releasedWhenClosed=NO;window.title=vectorMode?@"VELORA   /   Blood 4.0   Beta 3   ·   NEON":@"VELORA   /   Blood 4.0   Beta 3   ·   기본";
  [self label:@"VELORA" x:24 y:592 width:95];modeMenu=[self menu:590 width:450];
  [modeMenu addItemsWithTitles:@[@"Blood 4.0 · 스피커",@"Blood 4.0 · 노트북",@"Blood 4.0 · 이어폰",@"Blood 4.0 · 헤드폰"]];
  [modeMenu selectItemAtIndex:0];
@@ -219,7 +221,14 @@ static BOOL streams(AudioDeviceID d,AudioObjectPropertyScope scope){
  [window center];[window makeKeyAndOrderFront:nil];[NSApp activateIgnoringOtherApps:YES];
 }
 @end
-int main(void){@autoreleasepool{
+int main(int argc,char **argv){@autoreleasepool{
+ int probe=argc>1&&!strcmp(argv[1],"--probe");
+ int safe=argc>1&&!strcmp(argv[1],"--safe");
+ setVectorMode(!safe&&compareEngines(probe,probe?stdout:NULL));
+ if(probe){
+  if(!vectorMode)return 35;
+  return probeEngine(&dsp);
+ }
  NSApplication *app=[NSApplication sharedApplication];[app setActivationPolicy:NSApplicationActivationPolicyRegular];
  __attribute__((objc_precise_lifetime)) Velora *delegate=[Velora new];app.delegate=delegate;[app run];return 0;
 }}

@@ -1,5 +1,13 @@
-// 48 kHz public desktop host. DSP and per-stream transition live in Blood.
+// 48 kHz host. Blood owns setup, control validation and transition state.
 #include "core.h"
+#include "peak.h"
+#ifdef VELORA_ADAPTIVE
+#include "simd.h"
+static int vectorMode;
+static void setVectorMode(int enabled){
+ vectorMode=enabled;blockPeak=enabled?vectorPeak:plainPeak;
+}
+#endif
 static void process(Engine *e,float *out,unsigned n){
  double *s=e->v4, *o=s+1408;
  if(atomic_load(&e->mailbox)&4)e->reader=atomic_exchange(&e->mailbox,e->reader)&3;
@@ -19,14 +27,22 @@ static void process(Engine *e,float *out,unsigned n){
   }
  }
  s[1466]=1;
- double peak=0;
+ double peak=0;e->vectorFrames=0;
  for(unsigned i=0;i<n;i+=512){
   unsigned len=(n-i>512?512:n-i)*2;
   float *a=out+2*i;
+#ifdef VELORA_ADAPTIVE
+  double *bank=s+(s[1467]==704.?704:0);
+  if(vectorMode&&s[1468]==0.&&o[0]>0&&bank[143]==mode&&bank[144]==preset&&
+     !memcmp(o,bank+640,58*sizeof(double))){
+   renderVector(a,bank,len/2,mode,preset);
+   e->vectorFrames+=len/2;
+  }else
+#endif
   if(v4_process(a,len,s,1472,mode,preset)!=1){
    memset(a,0,len*sizeof(float));memset(s,0,1472*sizeof(double));e->glitch++;
   }
-  for(unsigned j=0;j<len;j++)peak=fmax(peak,fabs(a[j]));
+  peak=fmax(peak,blockPeak(a,len));
  }
  e->peak=(int)(peak*1000);
  e->matchTenths=(int)round(200*log10(fmax(.001,s[(int)s[1467]+140])));

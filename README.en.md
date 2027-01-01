@@ -1,6 +1,6 @@
-<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 4.0 · Beta 2"></h1>
+<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 4.0 · Beta 3"></h1>
 
-Beta 2 uses Blood 4.0. Exit the app, back up VeloraData and extract the full ZIP. Keep core.dll next to Velora.exe.
+Beta 3 accelerates the filters, EQ and spatial processing using NEON on Apple Silicon and AVX2 on supported Windows PCs. The app compares output at startup and falls back to the original engine if necessary.
 
 <p align="center">
   <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
@@ -12,7 +12,7 @@ Beta 2 uses Blood 4.0. Exit the app, back up VeloraData and extract the full ZIP
 </p>
 
 <p align="center">
-  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.2/VELORA-Desktop-1.0.0-beta.2-windows-x64.zip"><strong>Download for Windows x64</strong></a>　·　<a href="#windows-x64">Setup</a>　·　<a href="CHANGELOG.md">Changelog</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.2">Release &amp; SHA-256</a>　·　<a href="README.md">한국어</a>
+  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.3/VELORA-Desktop-1.0.0-beta.3-macos-arm64.zip"><strong>Download for Mac</strong></a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.3/VELORA-Desktop-1.0.0-beta.3-windows-x64.zip"><strong>Download for Windows x64</strong></a>　·　<a href="#windows-x64">Setup</a>　·　<a href="CHANGELOG.md">Changelog</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.3">Release &amp; SHA-256</a>　·　<a href="README.md">한국어</a>
 </p>
 
 > Install [VB-CABLE](https://vb-audio.com/Cable/) separately for Windows. For one browser tab, use [VELORA Web](https://github.com/treer138/VELORA-Web) on its own.
@@ -23,12 +23,18 @@ Beta 2 uses Blood 4.0. Exit the app, back up VeloraData and extract the full ZIP
 
 Play a familiar track. Switch between **원음** (original) and **벨로라** (processed) to hear what changes in the stereo image, bass and vocals. Blood 4.0 processes stereo audio locally at 48 kHz. The interface is in Korean.
 
+## Mac · Apple Silicon, macOS 15 or later
+
+Extract the ZIP and copy VELORA.app to Applications. This beta is ad hoc signed and has no Apple notarization. Install [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole) separately, select it as system output and select the physical output in VELORA. Use 48 kHz stereo. Grant audio input access and press **시작**. Restore the system output manually when finished.
+
 ## Windows x64
+
+The Windows build is unsigned. Exit any earlier version from the tray and back up VeloraData. Beta 3 installs to a separate folder. See the [installer guide](docs/windows-auto.txt) for migration and CPU testing.
 
 If your device is missing, use **Windows 소리 설정** to open Sound settings. **VB-CABLE 공식 사이트** opens the official driver page. Return to the compact view or select **다시 확인** to refresh, then press **시작** to start.
 
 1. Install [VB-CABLE](https://vb-audio.com/Cable/) separately. Set the virtual endpoints and your speakers or headphones to stereo, 48 kHz. Start at low volume with your physical output selected as the Windows default.
-2. Extract the Windows ZIP from GitHub Releases, or build below. Run **Velora.exe**. It tries to switch the default output to CABLE Input and play through your original device. Use **Velora.exe --paused** for manual startup.
+2. Extract the Windows ZIP from GitHub Releases, or build below. Run **Velora-Setup.exe** and accept the installation. Start VELORA Desktop Beta 3 from the Start menu. It tries to switch the default output to CABLE Input and play through your original device. Use **Velora.exe --paused** for manual startup.
 3. Under **상세 설정** (details), check the physical output and device type. Balanced starts at 100% and adds bass and clarity to the device tuning. Try 0–200% strength or select Vocal, Bass, Cinema, Gaming or Studio.
 4. Closing the window keeps audio running. Use **정지** (stop) or the tray menu **완전 종료** (exit) to restore output. Login startup is opt-in. Disable it before moving or removing the executable.
 
@@ -55,7 +61,7 @@ Device memory and reconnection are Windows features. Profile persistence was che
 
 ## Build and test
 
-Windows x64 with Blood 0.0.30 and Zig 0.13.0 on PATH, from PowerShell
+Windows x64 with Blood 0.0.30 and Zig 0.13.0 and Python 3 (pefile 2024.8.26) on PATH, from PowerShell
 
     ./scripts/build-win.ps1
 
@@ -63,7 +69,7 @@ macOS 15 (Apple Silicon)+ with Xcode command line tools, experimental
 
     bash scripts/build-mac.sh
 
-Both scripts run the DSP tests and write ZIPs to build/. On Mac, install [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole) separately. Select it as the system output, choose physical speakers in VELORA, grant audio input permission and press 시작. Restore the system output manually when finished. The Mac build uses a separate native interface and ad hoc signing. It has not been verified on a Mac for this snapshot.
+Both scripts run the DSP tests and write ZIPs to build/. On Mac, install [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole) separately. Select it as the system output, choose physical speakers in VELORA, grant audio input permission and press 시작. Restore the system output manually when finished. The Mac build uses a separate native interface and ad hoc signing. The offline DSP tests run without audio hardware.
 
 ## Audio path and checks
 

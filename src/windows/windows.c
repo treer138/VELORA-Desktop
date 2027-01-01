@@ -8,10 +8,15 @@
 #include <audioclient.h>
 #include <functiondiscoverykeys_devpkey.h>
 #include "taskbar.h"
+#include "cpu.h"
 #include <commdlg.h>
 #include <shellapi.h>
 #include <wctype.h>
 #include "../engine/engine.h"
+#ifdef VELORA_ADAPTIVE
+#include "../engine/verify.h"
+#endif
+#include "../engine/probe.h"
 static Engine engine;
 static int details;
 static HWND detailButton,originalButton,enhancedButton;
@@ -445,7 +450,28 @@ static LRESULT CALLBACK events(HWND h,UINT msg,WPARAM w,LPARAM l){
 }
 #include "../../tests/windows-smoke.h"
 int WINAPI WinMain(HINSTANCE inst,HINSTANCE prev,LPSTR cmd,int show){
- SetProcessDPIAware();CoInitializeEx(NULL,COINIT_APARTMENTTHREADED);if(!strncmp(cmd,"--watch=",8))return watchParent(cmd+8);
+ if(!strncmp(cmd,"--watch=",8)){
+  CoInitializeEx(NULL,COINIT_APARTMENTTHREADED);return watchParent(cmd+8);
+ }
+ if(!strcmp(cmd,"--probe"))SetErrorMode(SEM_FAILCRITICALERRORS|SEM_NOGPFAULTERRORBOX);
+ int accelerated=0;
+#ifdef VELORA_ADAPTIVE
+ // Recheck after moving the folder, changing machines, or booting a VM.
+ accelerated=detectTarget(strstr(cmd,"--safe")!=NULL)==V_AVX2;
+ int supported=accelerated;
+ if(accelerated)accelerated=compareEngines(!strcmp(cmd,"--probe"),NULL);
+ setVectorMode(accelerated);
+#endif
+ // Offline install check: no device enumeration, audio routing, UI or settings writes.
+ if(!strcmp(cmd,"--probe")){
+  int result=probeEngine(&engine);
+  if(result)return result;
+#ifdef VELORA_ADAPTIVE
+  if(!accelerated)return supported?35:34;
+#endif
+  return 0;
+ }
+ SetProcessDPIAware();CoInitializeEx(NULL,COINIT_APARTMENTTHREADED);
  const int background=!strcmp(cmd,"--background");
  HRESULT processIdResult=SetCurrentProcessExplicitAppUserModelID(appID);
  InitCommonControls();
@@ -464,7 +490,7 @@ int WINAPI WinMain(HINSTANCE inst,HINSTANCE prev,LPSTR cmd,int show){
  font=face(15,500,L"Malgun Gothic");boldFont=face(15,700,L"Malgun Gothic");
  bigFont=face(19,700,L"Malgun Gothic");smallFont=face(14,500,L"Malgun Gothic");
  homeFont=face(26,700,L"Segoe UI");logoFont=face(36,700,L"Segoe UI");numFont=face(15,600,L"Consolas");
- win=CreateWindow(wc.lpszClassName,L"VELORA    /    Blood 4.0   Beta 2",style,CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,NULL,NULL,inst,NULL);
+ win=CreateWindow(wc.lpszClassName,accelerated?L"VELORA    /    Blood 4.0   Beta 3   ·   AVX2":L"VELORA    /    Blood 4.0   Beta 3   ·   x64",style,CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,NULL,NULL,inst,NULL);
  HICON large=LoadImage(inst,MAKEINTRESOURCE(1),IMAGE_ICON,GetSystemMetrics(SM_CXICON),GetSystemMetrics(SM_CYICON),0);
  HICON small=LoadImage(inst,MAKEINTRESOURCE(1),IMAGE_ICON,GetSystemMetrics(SM_CXSMICON),GetSystemMetrics(SM_CYSMICON),0);
  SendMessage(win,WM_SETICON,ICON_BIG,(LPARAM)large);
@@ -516,6 +542,7 @@ int WINAPI WinMain(HINSTANCE inst,HINSTANCE prev,LPSTR cmd,int show){
  scan();arrange(0);SetTimer(win,1,100,NULL);
  if(smoke){
   FILE *report=fopen("smoke.txt","w");if(report){
+   fprintf(report,"cpu=%s\n",accelerated?"avx2":"base");
    fprintf(report,"modes=%lld presets=%lld\n",(long long)SendMessage(modeMenu,CB_GETCOUNT,0,0),(long long)SendMessage(presetMenu,CB_GETCOUNT,0,0));
    fprintf(report,"shell=%lx/%lx\n",processIdResult,shellResult);
    fprintf(report,"icons=%d/%d\n",!!SendMessage(win,WM_GETICON,ICON_BIG,0),!!SendMessage(win,WM_GETICON,ICON_SMALL,0));

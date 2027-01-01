@@ -1,3 +1,10 @@
+## 1.0.0-beta.3 · Mac과 Windows 음향 가속
+
+- Apple Silicon용 NEON과 Windows x64용 AVX2로 기본 필터, 최대 12밴드 EQ, 공간 음향과 음량 측정을 가속합니다.
+- 원음 재생과 설정 전환은 기존 Blood 경로를 사용합니다. 시작할 때 출력과 내부 상태를 비교하고 필요하면 기본 경로로 돌아갑니다.
+- Windows 자동 선택 설치 프로그램과 별도 CPU 비교 도구를 제공합니다. 기존 휴대용 앱과 별도 폴더에 설치합니다.
+- macOS 15 이상 Apple Silicon용 앱을 제공합니다. 입력용 BlackHole 2ch가 별도로 필요합니다.
+
 ## 1.0.0-beta.2 · Blood 4.0
 
 - Shared Blood DSP with Web Beta 3. The Windows ZIP includes core.dll. Keep it beside Velora.exe.

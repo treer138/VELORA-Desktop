@@ -1,0 +1,96 @@
+macOS ARM64, NEON vs baseline. CPU time on the DSP thread.
+PASS output=3935232 vector=2928912, all states identical
+PASS 6 buffered streams, 10 seconds each, identical output and filter states.
+48 kHz stereo, 480 frames/block. CPU ms per audio second. 9 runs, 30 audio seconds/run.
+Round 1/9
+Round 2/9
+Round 3/9
+Round 4/9
+Round 5/9
+Round 6/9
+Round 7/9
+Round 8/9
+Round 9/9
+Profile | base | peak-only | full SIMD | reduction vs base
+Speaker | 3.21511 | 3.20907 | 2.02535 | +37.01%
+Laptop | 3.08313 | 3.08869 | 1.97372 | +35.98%
+Earbuds | 3.46070 | 3.45983 | 2.12323 | +38.65%
+Headphones | 3.46206 | 3.45976 | 2.12582 | +38.60%
+Cinema (headphones) | 3.49218 | 3.49228 | 2.14076 | +38.70%
+12-band EQ (headphones) | 4.75035 | 4.74844 | 3.02336 | +36.35%
+Speaker + buffer | 3.46923 | 3.48248 | 2.30609 | +33.53%
+12-band EQ (headphones) + buffer | 5.01998 | 5.04431 | 3.31146 | +34.03%
+
+Profile,run,base,peak-only,full SIMD
+Speaker,1,3.224424,3.190718,2.024231
+Speaker,2,3.350640,3.346076,2.020696
+Speaker,3,3.195369,3.264421,2.025351
+Speaker,4,3.213722,3.208665,2.029111
+Speaker,5,3.197733,3.207133,2.020406
+Speaker,6,3.210278,3.209067,2.025725
+Speaker,7,3.322612,3.222926,2.041633
+Speaker,8,3.215110,3.218414,2.039836
+Speaker,9,3.215858,3.193301,2.023654
+Laptop,1,3.071135,3.081419,1.973001
+Laptop,2,3.076754,3.085582,1.971011
+Laptop,3,3.073593,3.081681,1.969736
+Laptop,4,3.091700,3.088686,1.974826
+Laptop,5,3.096469,3.104319,1.980712
+Laptop,6,3.083132,3.069721,1.978331
+Laptop,7,3.108982,3.104815,1.969181
+Laptop,8,3.079960,3.088726,1.981822
+Laptop,9,3.089860,3.093206,1.973717
+Earbuds,1,3.439228,3.444351,2.124725
+Earbuds,2,3.448089,3.442981,2.113794
+Earbuds,3,3.460865,3.558240,2.203561
+Earbuds,4,3.460697,3.459825,2.125756
+Earbuds,5,3.452672,3.462431,2.123235
+Earbuds,6,3.466214,3.457589,2.111726
+Earbuds,7,3.443600,3.451850,2.116890
+Earbuds,8,3.466879,3.470761,2.117642
+Earbuds,9,3.651650,3.561774,2.159208
+Headphones,1,3.474414,3.442921,2.123232
+Headphones,2,3.437185,3.447868,2.127186
+Headphones,3,3.453176,3.472468,2.125821
+Headphones,4,3.462060,3.448203,2.122631
+Headphones,5,3.442865,3.476293,2.120958
+Headphones,6,3.469357,3.449606,2.169058
+Headphones,7,3.462196,3.459764,2.125468
+Headphones,8,3.457522,3.462857,2.129882
+Headphones,9,3.647246,3.644957,2.225321
+Cinema (headphones),1,3.490682,3.487028,2.141217
+Cinema (headphones),2,3.492183,3.488282,2.135813
+Cinema (headphones),3,3.485765,3.549937,2.178612
+Cinema (headphones),4,3.480725,3.499125,2.134681
+Cinema (headphones),5,3.495665,3.471342,2.135547
+Cinema (headphones),6,3.502981,3.504624,2.148289
+Cinema (headphones),7,3.504368,3.491571,2.140758
+Cinema (headphones),8,3.491796,3.492283,2.139529
+Cinema (headphones),9,3.669922,3.706918,2.220301
+12-band EQ (headphones),1,4.701814,4.738703,3.005221
+12-band EQ (headphones),2,4.752629,4.757188,3.023362
+12-band EQ (headphones),3,4.754203,4.760539,3.024531
+12-band EQ (headphones),4,4.736456,4.731314,3.017660
+12-band EQ (headphones),5,4.738775,4.726083,3.015061
+12-band EQ (headphones),6,4.748224,4.751285,3.029489
+12-band EQ (headphones),7,4.750353,4.741863,3.099138
+12-band EQ (headphones),8,4.754611,4.748443,3.019990
+12-band EQ (headphones),9,4.936638,4.854262,3.160524
+Speaker + buffer,1,3.466075,3.450175,2.290164
+Speaker + buffer,2,3.443885,3.474707,2.309347
+Speaker + buffer,3,3.514974,3.546185,2.306092
+Speaker + buffer,4,3.469232,3.482479,2.300864
+Speaker + buffer,5,3.452311,3.478978,2.304549
+Speaker + buffer,6,3.470412,3.472879,2.297232
+Speaker + buffer,7,3.482389,3.484415,2.311313
+Speaker + buffer,8,3.462824,3.487803,2.306657
+Speaker + buffer,9,3.610583,3.612446,2.383943
+12-band EQ (headphones) + buffer,1,5.014222,5.180265,3.500582
+12-band EQ (headphones) + buffer,2,5.014908,5.080686,3.301168
+12-band EQ (headphones) + buffer,3,5.007610,5.017161,3.304739
+12-band EQ (headphones) + buffer,4,5.016617,5.032967,3.315315
+12-band EQ (headphones) + buffer,5,5.019976,5.021262,3.305953
+12-band EQ (headphones) + buffer,6,5.050122,5.013876,3.285813
+12-band EQ (headphones) + buffer,7,5.102783,5.044314,3.311457
+12-band EQ (headphones) + buffer,8,5.050325,5.062853,3.318313
+12-band EQ (headphones) + buffer,9,5.210056,5.192417,3.416447

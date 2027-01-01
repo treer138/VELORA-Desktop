@@ -1,6 +1,6 @@
-<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 4.0 · Beta 2"></h1>
+<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 4.0 · Beta 3"></h1>
 
-Beta 2부터 Blood 4.0을 사용합니다. 트레이에서 종료하고 VeloraData를 백업한 뒤 ZIP 전체를 푸세요. Velora.exe와 core.dll은 같은 폴더에 둡니다.
+Beta 3는 Mac에서 NEON, Windows에서 AVX2로 필터와 EQ, 공간 음향을 가속합니다. 시작할 때 출력이 기존 엔진과 일치하는지 확인하고, 가속을 쓸 수 없으면 기본 방식으로 재생합니다.
 
 <p align="center">
   <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
@@ -12,7 +12,7 @@ Beta 2부터 Blood 4.0을 사용합니다. 트레이에서 종료하고 VeloraDa
 </p>
 
 <p align="center">
-  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.2/VELORA-Desktop-1.0.0-beta.2-windows-x64.zip"><strong>Windows x64 다운로드</strong></a>　·　<a href="#처음-소리-듣기">설치 안내</a>　·　<a href="CHANGELOG.md">변경 내역</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.2">릴리스와 체크섬</a>　·　<a href="README.en.md">English</a>
+  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.3/VELORA-Desktop-1.0.0-beta.3-macos-arm64.zip"><strong>Mac 다운로드</strong></a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.3/VELORA-Desktop-1.0.0-beta.3-windows-x64.zip"><strong>Windows x64 다운로드</strong></a>　·　<a href="#처음-소리-듣기">설치 안내</a>　·　<a href="CHANGELOG.md">변경 내역</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.3">릴리스와 체크섬</a>　·　<a href="README.en.md">English</a>
 </p>
 
 > **처음 설치한다면** Windows 공개판에는 [VB-CABLE](https://vb-audio.com/Cable/)이 필요합니다. 드라이버는 별도로 설치하세요. 브라우저 탭 한 곳만 보정하려면 [VELORA Web](https://github.com/treer138/VELORA-Web)을 이용할 수 있습니다. 두 앱을 동시에 켜면 같은 소리가 두 번 보정될 수 있습니다.
@@ -21,10 +21,20 @@ Beta 2부터 Blood 4.0을 사용합니다. 트레이에서 종료하고 VeloraDa
   <img src="assets/preview.png" width="540" alt="USB 스피커의 원음 전환과 100% 보정 강도 조절 화면">
 </p>
 
+## Mac에서 시작하기
+
+Apple Silicon과 macOS 15 이상이 필요합니다. ZIP을 풀고 VELORA.app을 응용 프로그램 폴더에 복사하세요. 이 베타는 임시 서명으로 빌드했으며 Apple 공증을 받지 않았습니다.
+
+1. [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole)를 별도로 설치합니다. 가상 장치와 실제 출력 장치를 스테레오 48 kHz로 맞추세요.
+2. 시스템 출력을 BlackHole 2ch로 바꾸고 벨로라의 **듣는 장치**에서 스피커나 헤드폰을 고릅니다. 오디오 입력 권한을 허용한 뒤 **시작**을 누릅니다.
+3. 사용을 마치면 **정지**를 누르고 시스템 출력을 원래 장치로 돌려주세요.
+
 ## 처음 소리 듣기
 
+아래 안내는 Windows용입니다. 이 베타는 코드 서명이 없습니다. 이전 버전은 트레이에서 완전히 종료하고 VeloraData를 백업하세요. Beta 3는 별도 폴더에 설치합니다. [설치와 설정 이전 안내](docs/windows-auto.txt) · [CPU 비교 결과](docs/Windows-CPU.md)
+
 1. **평소 쓰는 스피커나 헤드폰을 Windows 기본 출력으로 선택합니다.** VB-CABLE을 설치하고 가상 장치와 실제 출력 장치를 스테레오 48 kHz로 맞춥니다. 음량을 낮춰 시작하세요.
-2. **Windows x64 ZIP을 쓰기 가능한 폴더에 모두 풉니다.** `Velora.exe`를 실행하면 벨로라가 기본 출력을 `CABLE Input`으로 바꾸고 원래 선택한 장치로 소리를 보냅니다. 자동 연결이 안 되면 **상세 설정 → 듣는 장치**를 확인한 뒤 **시작**을 누르세요.
+2. **Windows x64 ZIP을 쓰기 가능한 폴더에 모두 풉니다.** `Velora-Setup.exe`로 설치한 뒤 시작 메뉴에서 **VELORA Desktop Beta 3**를 실행하면 벨로라가 기본 출력을 `CABLE Input`으로 바꾸고 원래 선택한 장치로 소리를 보냅니다. 자동 연결이 안 되면 **상세 설정 → 듣는 장치**를 확인한 뒤 **시작**을 누르세요.
 3. **익숙한 곡에서 원음과 벨로라를 번갈아 누릅니다.** 처음에는 Balanced 100%로 듣고, 보컬 뒤의 악기 위치와 저음의 울림을 비교해 보세요. 강도는 0~200%까지 조절할 수 있습니다. 0%에서는 원음으로 전환됩니다.
 
 <p align="center">
@@ -81,8 +91,8 @@ Beta 2부터 Blood 4.0을 사용합니다. 트레이에서 종료하고 VeloraDa
 
 ## 빌드와 지원 범위
 
-Windows x64에서는 Blood 0.0.30과 Zig 0.13.0을 PATH에 추가한 뒤 PowerShell에서 `./scripts/build-win.ps1`을 실행합니다. 테스트와 빌드가 끝나면 `build`에 ZIP이 생성됩니다.
+Windows x64에서는 Blood 0.0.30과 Zig 0.13.0, Python 3을 PATH에 추가하고 python -m pip install pefile==2024.8.26 실행 후 PowerShell에서 `./scripts/build-win.ps1`을 실행합니다. 테스트와 빌드가 끝나면 `build`에 ZIP이 생성됩니다.
 
-macOS 15 (Apple Silicon) 이상은 **실험용 소스**입니다. Xcode 명령줄 도구로 `bash scripts/build-mac.sh`를 실행합니다. [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole)를 시스템 출력으로 지정하고 앱에서 실제 출력을 선택한 뒤 오디오 입력 권한을 허용하세요. 종료 후 출력은 직접 복원합니다. macOS 실기 동작은 검증 전입니다.
+macOS 15 이상 Apple Silicon에서는 Blood 0.0.30과 Python 3을 설치하세요. Xcode 명령줄 도구로 `bash scripts/build-mac.sh`를 실행합니다. [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole)를 시스템 출력으로 지정하고 앱에서 실제 출력을 선택한 뒤 오디오 입력 권한을 허용하세요. 종료 후 출력은 직접 복원합니다. 무음 출력 비교는 실제 오디오 장치 연결과 별개입니다.
 
 [오디오 처리와 검증 범위](README.en.md#audio-path-and-checks) · [문제 제보](https://github.com/treer138/VELORA-Desktop/issues) · [기여 안내](CONTRIBUTING.md) · [외부 구성요소](THIRD_PARTY_NOTICES.md) · [Apache 2.0](LICENSE)

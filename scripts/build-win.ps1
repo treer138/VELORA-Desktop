@@ -4,7 +4,6 @@ if($env:PROCESSOR_ARCHITECTURE -ne 'AMD64'){throw 'Use x64 PowerShell for this b
 $Zig=(Get-Command $Zig).Source
 $root=(Resolve-Path "$PSScriptRoot\..").Path
 $out=(New-Item -ItemType Directory -Path $Output -Force).FullName
-$pkg=(New-Item -ItemType Directory -Path "$out\windows" -Force).FullName
 Push-Location $out
 try {
 # Use Blood 0.0.30 from PATH, or fetch the pinned official toolchain in CI.
@@ -41,16 +40,23 @@ try {
  Invoke-BuildTool blood @('test','--engine','vm')
  Invoke-BuildTool blood @('build','core','--release','--opt','3','--lto','full','--emit','cdylib','-o','../core.dll')
 } finally { Pop-Location }
-Copy-Item core.dll $pkg -Force
-    & $Zig cc "$root\tests\test.c" core.lib -O2 -ffp-contract=off -o test.exe
+    & $Zig cc -target x86_64-windows-gnu -mcpu=baseline "$root\tests\test.c" core.lib -O2 -ffp-contract=off -o test.exe
     if($LASTEXITCODE){throw 'Test compile failed'}
     & .\test.exe
     if($LASTEXITCODE){throw 'DSP checks failed'}
     Set-Location "$root\src\windows"
-    & $Zig cc windows.c velora.rc "$out/core.lib" -ffp-contract=off -O2 -s -lole32 -luuid -ladvapi32 -lshell32 -lcomctl32 -lcomdlg32 -lgdi32 -luser32 '-Wl,--subsystem,windows' -o "$pkg\Velora.exe"
-    if($LASTEXITCODE){throw 'Windows build failed'}
-    Set-Location $root
-    $files='LICENSE','licenses','README.md','README.en.md','CHANGELOG.md','CONTRIBUTING.md','THIRD_PARTY_NOTICES.md','assets','presets'
-    Copy-Item -Path $files -Destination $pkg -Force -Recurse
-    Compress-Archive -Path (@("$pkg\Velora.exe","$pkg\core.dll")+@($files | ForEach-Object { "$pkg\$_" })) -DestinationPath "$out\VELORA-Desktop-1.0.0-beta.2-windows-x64.zip" -Force
+    # Pin the target even when CI runs on a newer AVX-512 server.
+    $hostFlags=@('cc','-target','x86_64-windows-gnu','-mcpu=baseline','windows.c','velora.rc',"$out/core.lib",
+      '-ffp-contract=off','-O2','-s','-lole32','-luuid','-ladvapi32','-lshell32','-lcomctl32','-lcomdlg32','-lgdi32','-luser32','-Wl,--subsystem,windows')
+    Invoke-BuildTool $Zig ($hostFlags+@('-o',"$out/base.exe"))
+    $env:ZIG=$Zig
+    & python "$root/scripts/math-object.py" "$out/math.obj" --windows
+    if($LASTEXITCODE){throw 'Blood math build failed'}
+    Invoke-BuildTool $Zig ($hostFlags+@('-DVELORA_ADAPTIVE',"$out/math.obj",'-o',"$out/adaptive.exe"))
+    Invoke-BuildTool $Zig @('cc','-target','x86_64-windows-gnu','-mcpu=baseline','-DVELORA_ADAPTIVE',"$root/tests/cpu.c",'-O2','-o',"$out/cpu-test.exe")
+    & "$out/cpu-test.exe"
+    if($LASTEXITCODE){throw 'CPU tests failed'}
+    $env:ZIG=$Zig
+    & python "$root/scripts/compat-build.py" --package $out
+    if($LASTEXITCODE){throw 'Installer build failed'}
 } finally {Pop-Location}

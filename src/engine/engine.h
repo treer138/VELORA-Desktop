@@ -41,6 +41,7 @@ static inline void listenFrame(Ear *ear,double l,double r){
 
 
 typedef struct {
+ unsigned vectorFrames;
  double v4[1472];
  _Atomic int cues,compareDry,strength,mode,preset;
  _Atomic int automatic,matchTenths,knob[5],peak,glitch;

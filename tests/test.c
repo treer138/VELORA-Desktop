@@ -1,4 +1,5 @@
 #include "../src/engine/engine.h"
+#include "../src/engine/probe.h"
 #include <time.h>
 #define CHECK(c) do{if(!(c)){fprintf(stderr,"FAIL %d %s\n",__LINE__,#c);return 1;}}while(0)
 static Engine e;
@@ -8,6 +9,7 @@ static int parse(const char *text,Settings *s){
  fputs(text,f);rewind(f);int ok=importSettings(f,s);fclose(f);return ok;
 }
 int main(void){
+ CHECK(probeEngine(&e)==0);
  init(&e);
  CHECK(recognize("USB speakers",0)==SPEAKER);
  CHECK(recognize("헤드셋 이어폰",0)==HEADPHONE);

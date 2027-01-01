@@ -10,22 +10,43 @@ jobs:
       - uses: mlugg/setup-zig@v2
         with:
           version: 0.13.0
+      - run: python -m pip install pefile==2024.8.26 capstone==5.0.6
       - run: ./scripts/build-win.ps1
+      - run: python tests/check-package.py
+      - name: Check silent DSP startup
+        shell: pwsh
+        run: |
+          $codes = @{}
+          foreach ($name in 'base', 'adaptive', 'Velora-Setup') {
+            $p = Start-Process "./build/$name.exe" -ArgumentList '--probe' -PassThru
+            if (!$p.WaitForExit(20000)) { throw 'Startup timeout' }
+            $codes[$name] = $p.ExitCode
+            Write-Output "$name probe returned $($p.ExitCode)"
+            if ($p.ExitCode -and !($name -ne 'base' -and $p.ExitCode -eq 34)) { throw "Failed $name probe: $($p.ExitCode)" }
+          }
+          if ($codes['adaptive'] -ne $codes['Velora-Setup']) { throw 'Installer disagrees with x64 host' }
       - name: Check device profiles and reconnection
         shell: pwsh
         run: |
-          $app = Start-Process ./build/windows/Velora.exe -ArgumentList '--smoke' -WindowStyle Hidden -PassThru
+          $app = Start-Process ./build/adaptive.exe -ArgumentList '--smoke' -WindowStyle Hidden -PassThru
           if (!$app.WaitForExit(30000) -or $app.ExitCode) { throw 'UI test failed' }
-          $report = Get-Content ./build/windows/smoke.txt -Raw
+          $report = Get-Content ./build/smoke.txt -Raw
           $report
           if ($report -match 'FAIL' -or $report -notmatch 'deviceA=137 deviceB=82' -or
               $report -notmatch 'resumed=1 dry=1' -or $report -notmatch 'retryCancelled=1') {
             throw 'Profile or recovery test failed'
           }
+      - name: Compare Windows DSP on the runner
+        shell: pwsh
+        run: |
+          (Get-CimInstance Win32_Processor).Name
+          & ./build/Velora-CPU-Test.exe --batch
+          if ($LASTEXITCODE -eq 2) { Write-Output 'Runner has no AVX2 support'; exit 0 }
+          if ($LASTEXITCODE) { throw 'DSP comparison failed' }
       - uses: actions/upload-artifact@v4
         with:
           name: velora-windows
-          path: build/*.zip
+          path: build/VELORA-Desktop-1.0.0-beta.3-*.zip
           if-no-files-found: error
   macos:
     runs-on: macos-latest
@@ -35,5 +56,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: velora-macos
-          path: build/*.zip
+          path: build/VELORA-Desktop-1.0.0-beta.3-*.zip
           if-no-files-found: error
