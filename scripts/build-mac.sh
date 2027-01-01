@@ -9,8 +9,7 @@ if ! command -v blood >/dev/null; then
   echo "302e8fa1c7cdf15822870f8c4577eb7fd1f4796f06beedba6f545f2ac55007ed  build/tool.tar.gz" | shasum -a 256 -c -
   mkdir -p build/tool
   tar -xzf build/tool.tar.gz -C build/tool
-  bin=$(find "$PWD/build/tool" -path "*/bin/blood" -type f | head -1)
-  export PATH="$(dirname "$bin"):$PATH"
+  export PATH="$PWD/build/tool:$PATH"
 fi
 (cd core && blood check && blood test --engine vm && blood build core --release --opt 3 --emit staticlib --emit-header ../src/engine/core.h -o ../build/libcore.a)
 clang tests/test.c build/libcore.a -O2 -ffp-contract=off -o build/test
