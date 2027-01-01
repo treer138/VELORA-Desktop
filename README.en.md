@@ -1,8 +1,20 @@
-# VELORA Desktop · 1.0.0 Beta 1
+<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 3.0 · Beta 1"></h1>
 
-[한국어](README.md) · [Download for Windows x64](https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.1/VELORA-Desktop-1.0.0-beta.1-windows-x64.zip) · [Release notes](CHANGELOG.md) · [License](LICENSE)
+<p align="center">
+  <strong>More bass on your speakers, clearer voices in your headset.</strong><br>
+  Process the Windows default output and recall your settings for each device.
+</p>
 
-![Windows interface with an animated ring driven by simulated levels](assets/demo.gif)
+<p align="center">
+  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.1/VELORA-Desktop-1.0.0-beta.1-windows-x64.zip"><strong>Download for Windows x64</strong></a>　·　<a href="#windows-x64">Setup</a>　·　<a href="CHANGELOG.md">Changelog</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.1">Release &amp; SHA-256</a>　·　<a href="README.md">한국어</a>
+</p>
+
+> Install [VB-CABLE](https://vb-audio.com/Cable/) separately for Windows. For one browser tab, use [VELORA Web](https://github.com/treer138/VELORA-Web) on its own.
+
+<p align="center">
+  <img src="assets/demo.gif" width="540" alt="Windows controls with an animated ring driven by simulated levels"><br>
+  <sub>Simulated audio levels · <a href="assets/preview.png">Still image</a></sub>
+</p>
 
 Play a familiar track. Switch between **원음** (original) and **벨로라** (processed) to hear what changes in the stereo image, bass and vocals. Blood 3.0 processes stereo audio locally at 48 kHz. The interface is in Korean.
 
@@ -14,8 +26,6 @@ If your device is missing, use **Windows 소리 설정** to open Sound settings.
 2. Extract the Windows ZIP from GitHub Releases, or build below. Run **Velora.exe**. It tries to switch the default output to CABLE Input and play through your original device. Use **Velora.exe --paused** for manual startup.
 3. Under **상세 설정** (details), check the physical output and device type. Balanced starts at 100% and adds bass and clarity to the device tuning. Try 0–200% strength or select Vocal, Bass, Cinema, Gaming or Studio.
 4. Closing the window keeps audio running. Use **정지** (stop) or the tray menu **완전 종료** (exit) to restore output. Login startup is opt-in. Disable it before moving or removing the executable.
-
-![Windows preview with an example device](assets/preview.png)
 
 If sound stops, select the physical device in Windows Sound settings and restart playback. Default switching depends on an undocumented Windows interface. The recovery process cannot guarantee restoration after every failure. Apps locked to another device can bypass VELORA. Avoid running multiple audio processors on the same route.
 
@@ -52,3 +62,5 @@ The native host feeds interleaved stereo into a ring buffer. The shared C engine
 Tests cover EQ round trips, preset changes, nonfinite inputs, mono stability, ring recovery and 144-frame bypass alignment (3 ms at 48 kHz, excluding device buffering). A Windows x64 development run processed 10 seconds of synthetic audio in 0.043 seconds by C clock. The Balanced level difference was +0.0065 dB on the test signal. These figures describe one test, not end-to-end latency or perceived loudness across music.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) and [contributing](CONTRIBUTING.md).
+
+[License](LICENSE)

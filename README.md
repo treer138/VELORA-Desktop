@@ -1,12 +1,20 @@
-# VELORA Desktop
+<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 3.0 · Beta 1"></h1>
 
-**스피커에서는 저음을 더하고, 헤드셋에서는 목소리를 선명하게.** 벨로라는 Windows의 기본 출력을 이용하는 앱의 소리를 PC에서 실시간으로 보정합니다. 장치를 바꾸면 그 장치에서 마지막으로 쓰던 설정을 불러옵니다.
+<p align="center">
+  <strong>스피커에서는 저음을 더하고, 헤드셋에서는 목소리를 선명하게.</strong><br>
+  Windows 기본 출력으로 재생되는 소리를 보정하고 장치마다 마지막 설정을 기억합니다.
+</p>
 
-[**Windows x64 다운로드 · 1.0.0 Beta 1**](https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.1/VELORA-Desktop-1.0.0-beta.1-windows-x64.zip) · [릴리스와 체크섬](https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.1) · [English](README.en.md) · [변경 내역](CHANGELOG.md)
-
-![VELORA Windows 간편 화면. 예시 스피커에서 Balanced 보정 강도를 100%로 설정한 모습](assets/preview.png)
+<p align="center">
+  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.1/VELORA-Desktop-1.0.0-beta.1-windows-x64.zip"><strong>Windows x64 다운로드</strong></a>　·　<a href="#처음-소리-듣기">설치 안내</a>　·　<a href="CHANGELOG.md">변경 내역</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.1">릴리스와 체크섬</a>　·　<a href="README.en.md">English</a>
+</p>
 
 > **처음 설치한다면** Windows 공개판에는 [VB-CABLE](https://vb-audio.com/Cable/)이 필요합니다. 드라이버는 별도로 설치하세요. 브라우저 탭 한 곳만 보정하려면 [VELORA Web](https://github.com/treer138/VELORA-Web)을 이용할 수 있습니다. 두 앱을 동시에 켜면 같은 소리가 두 번 보정될 수 있습니다.
+
+<p align="center">
+  <img src="assets/demo.gif" width="540" alt="예시 신호에 맞춰 링이 움직이는 Windows 보정 화면"><br>
+  <sub>예시 신호로 재현한 화면 · <a href="assets/preview.png">정지 화면 보기</a></sub>
+</p>
 
 ## 처음 소리 듣기
 
