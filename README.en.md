@@ -1,6 +1,10 @@
 <h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 3.0 · Beta 1"></h1>
 
 <p align="center">
+  <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
+</p>
+
+<p align="center">
   <strong>More bass on your speakers, clearer voices in your headset.</strong><br>
   Process the Windows default output and recall your settings for each device.
 </p>

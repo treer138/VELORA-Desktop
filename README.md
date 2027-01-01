@@ -1,6 +1,10 @@
 <h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 3.0 · Beta 1"></h1>
 
 <p align="center">
+  <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
+</p>
+
+<p align="center">
   <strong>스피커에서는 저음을 더하고, 헤드셋에서는 목소리를 선명하게.</strong><br>
   Windows 기본 출력으로 재생되는 소리를 보정하고 장치마다 마지막 설정을 기억합니다.
 </p>
