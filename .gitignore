@@ -1,0 +1,14 @@
+/build/
+.zig-cache/
+zig-cache/
+*.pdb
+*.exe
+*.zip
+*.app/
+*.raw
+*.tmp
+smoke.txt
+.DS_Store
+Thumbs.db
+
+VeloraData/
