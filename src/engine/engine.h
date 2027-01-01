@@ -38,10 +38,10 @@ static inline void listenFrame(Ear *ear,double l,double r){
  ear->block+=a*a+b*b;
 }
 
-#include "blood3.h"
+
 
 typedef struct {
- Blood3 v3;
+ double v4[1472];
  _Atomic int cues,compareDry,strength,mode,preset;
  _Atomic int automatic,matchTenths,knob[5],peak,glitch;
  _Atomic unsigned wr,rd;
@@ -71,7 +71,7 @@ static void init(Engine *e){
  e->ratio=1;e->cues=15;e->automatic=1;e->strength=100;
 }
 static void flushAudio(Engine *e){
- e->v3.started=0;e->wr=e->rd=0;e->peak=e->glitch=e->matchTenths=0;
+ memset(e->v4,0,sizeof e->v4);e->wr=e->rd=0;e->peak=e->glitch=e->matchTenths=0;
  e->phase=0;e->primed=0;e->ratio=1;
 }
 static void push(Engine *e,const float *in,unsigned frames){
@@ -81,12 +81,12 @@ static void push(Engine *e,const float *in,unsigned frames){
  }
  e->wr=w+frames;
 }
-#include "render3.h"
+#include "adapter.h"
 static void pull(Engine *e,float *out,unsigned n){
  unsigned r=e->rd,w=e->wr,avail=w-r;
  if(n>4096){memset(out,0,n*2*sizeof(float));e->glitch++;return;} if(avail>8192){r=w-(n+1440);avail=n+1440;e->glitch++;}
  if(avail<n+12||(!e->primed&&avail<n+960)){
-  if(e->primed){e->glitch++;e->v3.started=0;e->matchTenths=0;}
+  if(e->primed){e->glitch++;memset(e->v4,0,sizeof e->v4);e->matchTenths=0;}
   e->primed=0;e->peak=0;memset(out,0,n*2*sizeof(float));return;
  }
  e->primed=1;

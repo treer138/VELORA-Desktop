@@ -1,4 +1,6 @@
-<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 3.0 · Beta 1"></h1>
+<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 4.0 · Beta 2"></h1>
+
+Beta 2부터 Blood 4.0을 사용합니다. 트레이에서 종료하고 VeloraData를 백업한 뒤 ZIP 전체를 푸세요. Velora.exe와 core.dll은 같은 폴더에 둡니다.
 
 <p align="center">
   <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
@@ -10,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.1/VELORA-Desktop-1.0.0-beta.1-windows-x64.zip"><strong>Windows x64 다운로드</strong></a>　·　<a href="#처음-소리-듣기">설치 안내</a>　·　<a href="CHANGELOG.md">변경 내역</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.1">릴리스와 체크섬</a>　·　<a href="README.en.md">English</a>
+  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.2/VELORA-Desktop-1.0.0-beta.2-windows-x64.zip"><strong>Windows x64 다운로드</strong></a>　·　<a href="#처음-소리-듣기">설치 안내</a>　·　<a href="CHANGELOG.md">변경 내역</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.2">릴리스와 체크섬</a>　·　<a href="README.en.md">English</a>
 </p>
 
 > **처음 설치한다면** Windows 공개판에는 [VB-CABLE](https://vb-audio.com/Cable/)이 필요합니다. 드라이버는 별도로 설치하세요. 브라우저 탭 한 곳만 보정하려면 [VELORA Web](https://github.com/treer138/VELORA-Web)을 이용할 수 있습니다. 두 앱을 동시에 켜면 같은 소리가 두 번 보정될 수 있습니다.
@@ -79,8 +81,8 @@
 
 ## 빌드와 지원 범위
 
-Windows x64에서는 Zig 0.13.0을 PATH에 추가한 뒤 PowerShell에서 `./scripts/build-win.ps1`을 실행합니다. 테스트와 빌드가 끝나면 `build`에 ZIP이 생성됩니다.
+Windows x64에서는 Blood 0.0.30과 Zig 0.13.0을 PATH에 추가한 뒤 PowerShell에서 `./scripts/build-win.ps1`을 실행합니다. 테스트와 빌드가 끝나면 `build`에 ZIP이 생성됩니다.
 
-macOS 13 이상은 **실험용 소스**입니다. Xcode 명령줄 도구로 `bash scripts/build-mac.sh`를 실행합니다. [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole)를 시스템 출력으로 지정하고 앱에서 실제 출력을 선택한 뒤 오디오 입력 권한을 허용하세요. 종료 후 출력은 직접 복원합니다. macOS 실기 동작은 검증 전입니다.
+macOS 15 (Apple Silicon) 이상은 **실험용 소스**입니다. Xcode 명령줄 도구로 `bash scripts/build-mac.sh`를 실행합니다. [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole)를 시스템 출력으로 지정하고 앱에서 실제 출력을 선택한 뒤 오디오 입력 권한을 허용하세요. 종료 후 출력은 직접 복원합니다. macOS 실기 동작은 검증 전입니다.
 
 [오디오 처리와 검증 범위](README.en.md#audio-path-and-checks) · [문제 제보](https://github.com/treer138/VELORA-Desktop/issues) · [기여 안내](CONTRIBUTING.md) · [외부 구성요소](THIRD_PARTY_NOTICES.md) · [Apache 2.0](LICENSE)

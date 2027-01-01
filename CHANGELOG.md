@@ -1,3 +1,9 @@
+## 1.0.0-beta.2 · Blood 4.0
+
+- Shared Blood DSP with Web Beta 3. The Windows ZIP includes core.dll. Keep it beside Velora.exe.
+- Retains 48 kHz stereo, 144-frame lookahead, six presets and custom EQ. Settings changes use a 20 ms crossfade.
+- macOS 15+ Apple Silicon remains experimental.
+
 # VELORA Desktop 1.0.0 Beta 1
 
 Windows에서 스피커와 헤드셋을 바꿔 쓸 때 마지막 보정 설정을 자동으로 불러옵니다. 처음에는 **Balanced 100%**로 시작해 **원음**과 **벨로라**를 비교해 보세요.

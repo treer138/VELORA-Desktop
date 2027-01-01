@@ -1,4 +1,6 @@
-<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 3.0 · Beta 1"></h1>
+<h1 align="center"><img src="docs/cover.svg" width="100%" alt="VELORA Desktop · Blood 4.0 · Beta 2"></h1>
+
+Beta 2 uses Blood 4.0. Exit the app, back up VeloraData and extract the full ZIP. Keep core.dll next to Velora.exe.
 
 <p align="center">
   <a href="LICENSE"><img src="docs/license.svg" width="156" height="24" alt="Apache License 2.0"></a>
@@ -10,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.1/VELORA-Desktop-1.0.0-beta.1-windows-x64.zip"><strong>Download for Windows x64</strong></a>　·　<a href="#windows-x64">Setup</a>　·　<a href="CHANGELOG.md">Changelog</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.1">Release &amp; SHA-256</a>　·　<a href="README.md">한국어</a>
+  <a href="https://github.com/treer138/VELORA-Desktop/releases/download/v1.0.0-beta.2/VELORA-Desktop-1.0.0-beta.2-windows-x64.zip"><strong>Download for Windows x64</strong></a>　·　<a href="#windows-x64">Setup</a>　·　<a href="CHANGELOG.md">Changelog</a>　·　<a href="https://github.com/treer138/VELORA-Desktop/releases/tag/v1.0.0-beta.2">Release &amp; SHA-256</a>　·　<a href="README.md">한국어</a>
 </p>
 
 > Install [VB-CABLE](https://vb-audio.com/Cable/) separately for Windows. For one browser tab, use [VELORA Web](https://github.com/treer138/VELORA-Web) on its own.
@@ -19,7 +21,7 @@
   <img src="assets/preview.png" width="540" alt="Windows app with USB speakers, original audio toggle and 100% strength">
 </p>
 
-Play a familiar track. Switch between **원음** (original) and **벨로라** (processed) to hear what changes in the stereo image, bass and vocals. Blood 3.0 processes stereo audio locally at 48 kHz. The interface is in Korean.
+Play a familiar track. Switch between **원음** (original) and **벨로라** (processed) to hear what changes in the stereo image, bass and vocals. Blood 4.0 processes stereo audio locally at 48 kHz. The interface is in Korean.
 
 ## Windows x64
 
@@ -53,11 +55,11 @@ Device memory and reconnection are Windows features. Profile persistence was che
 
 ## Build and test
 
-Windows x64 with Zig 0.13.0 on PATH, from PowerShell
+Windows x64 with Blood 0.0.30 and Zig 0.13.0 on PATH, from PowerShell
 
     ./scripts/build-win.ps1
 
-macOS 13+ with Xcode command line tools, experimental
+macOS 15 (Apple Silicon)+ with Xcode command line tools, experimental
 
     bash scripts/build-mac.sh
 
@@ -65,9 +67,9 @@ Both scripts run the DSP tests and write ZIPs to build/. On Mac, install [BlackH
 
 ## Audio path and checks
 
-The native host feeds interleaved stereo into a ring buffer. The shared C engine applies EQ, stereo and harmonic processing, four optional effects, level matching and peak control. The Windows ring reads band activity from the final stream. The demo above uses simulated levels.
+The native host feeds interleaved stereo into a ring buffer. The shared Blood 4.0 engine applies EQ, stereo and harmonic processing, four optional effects, level matching and peak control. The Windows ring reads band activity from the final stream. The demo above uses simulated levels.
 
-Tests cover EQ round trips, preset changes, nonfinite inputs, mono stability, ring recovery and 144-frame bypass alignment (3 ms at 48 kHz, excluding device buffering). A Windows x64 development run processed 10 seconds of synthetic audio in 0.043 seconds by C clock. The Balanced level difference was +0.0065 dB on the test signal. These figures describe one test, not end-to-end latency or perceived loudness across music.
+Tests cover EQ round trips, preset changes, nonfinite inputs, mono stability, ring recovery and 144-frame bypass alignment (3 ms at 48 kHz, excluding device buffering). A Windows x64 development run processed 10 seconds of synthetic audio in 0.034 seconds by C clock. The Balanced level difference was +0.0065 dB on the test signal. These figures describe one test, not end-to-end latency or perceived loudness across music.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) and [contributing](CONTRIBUTING.md).
 

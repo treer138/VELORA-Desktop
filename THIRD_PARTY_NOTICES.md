@@ -7,3 +7,5 @@ Windows uses VB-CABLE and the experimental macOS host uses BlackHole 2ch. Instal
 The DSP uses K-weighting coefficients for 48 kHz from [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770) and standard filter mathematics described in the [Audio EQ Cookbook](https://www.w3.org/TR/audio-eq-cookbook/). The automatic matching algorithm does not implement a full standards-compliant loudness meter.
 
 Only redistribute imported EQ files when you have the necessary rights. Saving a custom preset includes the filter values.
+
+The Apache-2.0 DSP has been ported to Blood 0.0.30. See licenses/Blood-LICENSE.txt and licenses/Blood-NOTICES.md.

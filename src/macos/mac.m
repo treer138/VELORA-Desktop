@@ -182,9 +182,9 @@ static BOOL streams(AudioDeviceID d,AudioObjectPropertyScope scope){
 -(void)applicationDidFinishLaunching:(NSNotification*)n{
  init(&dsp);
  window=[[NSWindow alloc]initWithContentRect:NSMakeRect(0,0,600,636) styleMask:NSWindowStyleMaskTitled|NSWindowStyleMaskClosable|NSWindowStyleMaskMiniaturizable backing:NSBackingStoreBuffered defer:NO];
- window.releasedWhenClosed=NO;window.title=@"VELORA  /  1.0.0 Beta";
+ window.releasedWhenClosed=NO;window.title=@"VELORA  /  Blood 4.0 Beta 2";
  [self label:@"VELORA" x:24 y:592 width:95];modeMenu=[self menu:590 width:450];
- [modeMenu addItemsWithTitles:@[@"Blood 3.0 · 스피커",@"Blood 3.0 · 노트북",@"Blood 3.0 · 이어폰",@"Blood 3.0 · 헤드폰"]];
+ [modeMenu addItemsWithTitles:@[@"Blood 4.0 · 스피커",@"Blood 4.0 · 노트북",@"Blood 4.0 · 이어폰",@"Blood 4.0 · 헤드폰"]];
  [modeMenu selectItemAtIndex:0];
  NSArray *titles=@[@"추가 효과",@"공간감",@"악기 분리감",@"저음 질감",@"보컬 입체감"];
  for(int i=0;i<5;i++){

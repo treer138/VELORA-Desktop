@@ -464,7 +464,7 @@ int WINAPI WinMain(HINSTANCE inst,HINSTANCE prev,LPSTR cmd,int show){
  font=face(15,500,L"Malgun Gothic");boldFont=face(15,700,L"Malgun Gothic");
  bigFont=face(19,700,L"Malgun Gothic");smallFont=face(14,500,L"Malgun Gothic");
  homeFont=face(26,700,L"Segoe UI");logoFont=face(36,700,L"Segoe UI");numFont=face(15,600,L"Consolas");
- win=CreateWindow(wc.lpszClassName,L"VELORA    /    Native audio     1.0.0 Beta",style,CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,NULL,NULL,inst,NULL);
+ win=CreateWindow(wc.lpszClassName,L"VELORA    /    Blood 4.0   Beta 2",style,CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,NULL,NULL,inst,NULL);
  HICON large=LoadImage(inst,MAKEINTRESOURCE(1),IMAGE_ICON,GetSystemMetrics(SM_CXICON),GetSystemMetrics(SM_CYICON),0);
  HICON small=LoadImage(inst,MAKEINTRESOURCE(1),IMAGE_ICON,GetSystemMetrics(SM_CXSMICON),GetSystemMetrics(SM_CYSMICON),0);
  SendMessage(win,WM_SETICON,ICON_BIG,(LPARAM)large);
