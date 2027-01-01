@@ -1,0 +1,39 @@
+name: Build and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.13.0
+      - run: ./scripts/build-win.ps1
+      - name: Check device profiles and reconnection
+        shell: pwsh
+        run: |
+          $app = Start-Process ./build/windows/Velora.exe -ArgumentList '--smoke' -WindowStyle Hidden -PassThru
+          if (!$app.WaitForExit(30000) -or $app.ExitCode) { throw 'UI test failed' }
+          $report = Get-Content ./build/windows/smoke.txt -Raw
+          $report
+          if ($report -match 'FAIL' -or $report -notmatch 'deviceA=137 deviceB=82' -or
+              $report -notmatch 'resumed=1 dry=1' -or $report -notmatch 'retryCancelled=1') {
+            throw 'Profile or recovery test failed'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: velora-windows
+          path: build/*.zip
+          if-no-files-found: error
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/build-mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: velora-macos
+          path: build/*.zip
+          if-no-files-found: error
